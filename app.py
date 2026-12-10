@@ -1,3 +1,4 @@
+import os
 from datetime import date, datetime
 from functools import wraps
 from flask import Flask, render_template, request, redirect, flash, session
@@ -5,7 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from database import init_db, get_db
 
 app = Flask(__name__)
-app.secret_key = "change-this-later"
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
 init_db()
 
 STATUSES = ["Applied", "Interview", "Offer", "Rejected"]
