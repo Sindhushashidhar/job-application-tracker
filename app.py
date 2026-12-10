@@ -10,6 +10,8 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
 init_db()
 
 STATUSES = ["Applied", "Interview", "Offer", "Rejected"]
+JOB_TYPES = ["Full-time", "Part-time", "Contract", "Internship"]
+WORK_MODES = ["On-site", "Hybrid", "Remote"]
 
 
 def login_required(f):
@@ -137,16 +139,17 @@ def add_job():
         conn = get_db()
         conn.execute(
             """INSERT INTO jobs
-               (user_id, company, role, location, date_applied, status, job_link, salary, notes)
+               (user_id, company, role, location, date_applied, status, job_type, work_mode, salary)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (session["user_id"], f["company"], f["role"], f["location"],
-             f["date_applied"], f["status"], f["job_link"], f["salary"], f["notes"]),
+             f["date_applied"], f["status"], f["job_type"], f["work_mode"], f["salary"]),
         )
         conn.commit()
         conn.close()
         flash("Job saved successfully!")
         return redirect("/")
-    return render_template("form.html", job=None, statuses=STATUSES, title="Add a Job")
+    return render_template("form.html", job=None, statuses=STATUSES,
+                           job_types=JOB_TYPES, work_modes=WORK_MODES, title="Add a Job")
 
 
 @app.route("/edit/<int:job_id>", methods=["GET", "POST"])
@@ -157,9 +160,9 @@ def edit_job(job_id):
         f = request.form
         conn.execute(
             """UPDATE jobs SET company=?, role=?, location=?, date_applied=?,
-               status=?, job_link=?, salary=?, notes=? WHERE id=? AND user_id=?""",
+               status=?, job_type=?, work_mode=?, salary=? WHERE id=? AND user_id=?""",
             (f["company"], f["role"], f["location"], f["date_applied"],
-             f["status"], f["job_link"], f["salary"], f["notes"],
+             f["status"], f["job_type"], f["work_mode"], f["salary"],
              job_id, session["user_id"]),
         )
         conn.commit()
@@ -173,7 +176,8 @@ def edit_job(job_id):
     conn.close()
     if job is None:
         return redirect("/")
-    return render_template("form.html", job=job, statuses=STATUSES, title="Edit Job")
+    return render_template("form.html", job=job, statuses=STATUSES,
+                           job_types=JOB_TYPES, work_modes=WORK_MODES, title="Edit Job")
 
 
 @app.route("/delete/<int:job_id>", methods=["POST"])

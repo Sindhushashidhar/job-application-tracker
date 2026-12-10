@@ -27,17 +27,25 @@
             {% endfor %}
         </select>
     </div>
-    <div class="col-md-8">
-        <label class="form-label">Job Link</label>
-        <input type="url" name="job_link" class="form-control" placeholder="https://..." value="{{ j.job_link or '' }}">
+        <div class="col-md-4">
+        <label class="form-label">Job Type</label>
+        <select name="job_type" class="form-select">
+            {% for t in job_types %}
+            <option {% if j.job_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Work Mode</label>
+        <select name="work_mode" class="form-select">
+            {% for m in work_modes %}
+            <option {% if j.work_mode == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+        </select>
     </div>
     <div class="col-md-4">
         <label class="form-label">Salary</label>
         <input type="text" name="salary" class="form-control" placeholder="$60,000 - $70,000" value="{{ j.salary or '' }}">
-    </div>
-    <div class="col-12">
-        <label class="form-label">Notes</label>
-        <textarea name="notes" class="form-control" rows="3">{{ j.notes or '' }}</textarea>
     </div>
     <div class="col-12">
         <button type="submit" class="btn btn-primary">Save Job</button>

@@ -32,9 +32,9 @@ def init_db():
             location TEXT,
             date_applied TEXT,
             status TEXT DEFAULT 'Applied',
-            job_link TEXT,
+            job_type TEXT,
+            work_mode TEXT,
             salary TEXT,
-            notes TEXT,
             FOREIGN KEY (user_id) REFERENCES users (id)
         )
     """)

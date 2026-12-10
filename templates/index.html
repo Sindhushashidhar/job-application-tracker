@@ -63,12 +63,14 @@
     <tbody>
     {% for job in jobs %}
         <tr>
+                        <td><strong>{{ job.company }}</strong></td>
             <td>
-                <strong>{{ job.company }}</strong>
-                {% if job.job_link %}<a href="{{ job.job_link }}" target="_blank">🔗</a>{% endif %}
-                {% if job.notes %}<div class="text-muted small">{{ job.notes }}</div>{% endif %}
+                {{ job.role }}
+                <div>
+                    {% if job.job_type %}<span class="badge bg-secondary">{{ job.job_type }}</span>{% endif %}
+                    {% if job.work_mode %}<span class="badge bg-info text-dark">{{ job.work_mode }}</span>{% endif %}
+                </div>
             </td>
-            <td>{{ job.role }}</td>
             <td>{{ job.location or '' }}</td>
             <td>
                 {{ job.date_applied or '' }}
