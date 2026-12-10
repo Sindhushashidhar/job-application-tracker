@@ -23,7 +23,16 @@
         </div></div>
     </div>
 </div>
-
+{% if total > 0 %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Your Job Search at a Glance</h5>
+        <div style="max-width: 300px; margin: auto;">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endif %}
 <form method="GET" class="row g-2 mb-3">
     <div class="col-md-6">
         <input type="text" name="search" class="form-control" placeholder="Search company or role..." value="{{ search }}">
@@ -93,4 +102,20 @@
 </div>
 {% endif %}
 
+{% endblock %}
+{% block scripts %}
+{% if total > 0 %}
+<script>
+new Chart(document.getElementById("statusChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Applied", "Interview", "Offer", "Rejected"],
+        datasets: [{
+            data: [{{ counts['Applied'] }}, {{ counts['Interview'] }}, {{ counts['Offer'] }}, {{ counts['Rejected'] }}],
+            backgroundColor: ["#0d6efd", "#ffc107", "#198754", "#dc3545"]
+        }]
+    }
+});
+</script>
+{% endif %}
 {% endblock %}
