@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+{% set j = job or {} %}
+<h3>{{ title }}</h3>
+<form method="POST" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Company *</label>
+        <input type="text" name="company" class="form-control" value="{{ j.company or '' }}" required>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Role *</label>
+        <input type="text" name="role" class="form-control" value="{{ j.role or '' }}" required>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Location</label>
+        <input type="text" name="location" class="form-control" placeholder="Toronto, ON" value="{{ j.location or '' }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Date Applied</label>
+        <input type="date" name="date_applied" class="form-control" value="{{ j.date_applied or '' }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            {% for s in statuses %}
+            <option {% if j.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-8">
+        <label class="form-label">Job Link</label>
+        <input type="url" name="job_link" class="form-control" placeholder="https://..." value="{{ j.job_link or '' }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Salary</label>
+        <input type="text" name="salary" class="form-control" placeholder="$60,000 - $70,000" value="{{ j.salary or '' }}">
+    </div>
+    <div class="col-12">
+        <label class="form-label">Notes</label>
+        <textarea name="notes" class="form-control" rows="3">{{ j.notes or '' }}</textarea>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Save Job</button>
+        <a href="/" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

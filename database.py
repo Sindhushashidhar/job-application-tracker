@@ -14,7 +14,10 @@ def init_db():
             role TEXT NOT NULL,
             location TEXT,
             date_applied TEXT,
-            status TEXT DEFAULT 'Applied'
+            status TEXT DEFAULT 'Applied',
+            job_link TEXT,
+            salary TEXT,
+            notes TEXT
         )
     """)
     conn.commit()

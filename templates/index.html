@@ -1,5 +1,96 @@
 {% extends "base.html" %}
 {% block content %}
-    <h3>Welcome!</h3>
-    <p>Your jobs will appear here tomorrow. For now, click "+ Add Job".</p>
+
+<div class="row text-center mb-4 g-3">
+    <div class="col-6 col-md-3">
+        <div class="card border-primary"><div class="card-body">
+            <h2 class="text-primary">{{ counts['Applied'] }}</h2><div>Applied</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-warning"><div class="card-body">
+            <h2 class="text-warning">{{ counts['Interview'] }}</h2><div>Interviews</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-success"><div class="card-body">
+            <h2 class="text-success">{{ counts['Offer'] }}</h2><div>Offers</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-danger"><div class="card-body">
+            <h2 class="text-danger">{{ counts['Rejected'] }}</h2><div>Rejected</div>
+        </div></div>
+    </div>
+</div>
+
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="search" class="form-control" placeholder="Search company or role..." value="{{ search }}">
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">All statuses</option>
+            {% for s in statuses %}
+            <option value="{{ s }}" {% if selected == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary">Search</button>
+        <a href="/" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+{% if jobs %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Company</th><th>Role</th><th>Location</th><th>Applied</th>
+            <th>Status</th><th>Salary</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for job in jobs %}
+        <tr>
+            <td>
+                <strong>{{ job.company }}</strong>
+                {% if job.job_link %}<a href="{{ job.job_link }}" target="_blank">🔗</a>{% endif %}
+                {% if job.notes %}<div class="text-muted small">{{ job.notes }}</div>{% endif %}
+            </td>
+            <td>{{ job.role }}</td>
+            <td>{{ job.location or '' }}</td>
+            <td>
+                {{ job.date_applied or '' }}
+                {% if job.status == 'Applied' and job.days is not none and job.days >= 7 %}
+                    <div class="badge bg-danger">Follow up! ({{ job.days }} days)</div>
+                {% endif %}
+            </td>
+            <td>
+                {% if job.status == 'Applied' %}<span class="badge bg-primary">Applied</span>
+                {% elif job.status == 'Interview' %}<span class="badge bg-warning text-dark">Interview</span>
+                {% elif job.status == 'Offer' %}<span class="badge bg-success">Offer</span>
+                {% else %}<span class="badge bg-danger">Rejected</span>{% endif %}
+            </td>
+            <td>{{ job.salary or '' }}</td>
+            <td>
+                <a href="/edit/{{ job.id }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <form method="POST" action="/delete/{{ job.id }}" class="d-inline"
+                      onsubmit="return confirm('Delete this job?');">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="text-center text-muted py-5">
+    <h4>No jobs yet</h4>
+    <p>Click "+ Add Job" to add your first application.</p>
+</div>
+{% endif %}
+
 {% endblock %}
