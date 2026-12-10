@@ -8,8 +8,16 @@ def get_db():
 def init_db():
     conn = get_db()
     conn.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL
+        )
+    """)
+    conn.execute("""
         CREATE TABLE IF NOT EXISTS jobs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
             company TEXT NOT NULL,
             role TEXT NOT NULL,
             location TEXT,
@@ -17,7 +25,8 @@ def init_db():
             status TEXT DEFAULT 'Applied',
             job_link TEXT,
             salary TEXT,
-            notes TEXT
+            notes TEXT,
+            FOREIGN KEY (user_id) REFERENCES users (id)
         )
     """)
     conn.commit()
